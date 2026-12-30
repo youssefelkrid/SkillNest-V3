@@ -1,0 +1,11 @@
+services:
+  php:
+    build: .
+    ports:
+      - "3000:3000"
+    networks:
+      - skillnest-network
+
+networks:
+  skillnest-network:
+    external: true
