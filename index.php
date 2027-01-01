@@ -1,3 +1,9 @@
+<?php 
+require_once"config.php";
+$sql = "SELECT titre, formateur,niveau, langue,prix,note, nombre_inscrits,date_publication FROM coursees ORDER BY id ASC ";
+$stmt = $pdo->query($sql);
+$courses = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -106,54 +112,83 @@
     </section>
 
 
-    <!-- Courses -->
-    <section id="cours" class="max-w-7xl mx-auto px-6 py-20">
+   
+<!-- Courses -->
+<section id="cours" class="max-w-7xl mx-auto px-6 py-20">
 
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-slate-800">
-                Nos formations
-            </h2>
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-slate-800">
+            Nos formations
+        </h2>
 
-            <p class="text-slate-500 mt-3">
-                Découvrez quelques domaines disponibles sur SkillNest.
-            </p>
+        <p class="text-slate-500 mt-3">
+            Découvrez nos formations disponibles sur SkillNest.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <?php foreach($courses as $course): ?>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition">
+
+            <div class="flex justify-between items-center mb-4">
+                <div class="text-4xl">💻</div>
+
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">
+                    <?= $course["prix"] == 0 ? "Gratuit" : $course["prix"] . " DH" ?>
+                </span>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mb-4">
+                <?= htmlspecialchars($course["titre"]) ?>
+            </h3>
+
+            <div class="space-y-3 text-sm text-slate-600">
+
+                <p>👨‍🏫 <strong>Formateur :</strong>
+                    <?= htmlspecialchars($course["formateur"]) ?>
+                </p>
+
+                <p>📊 <strong>Niveau :</strong>
+                    <?= htmlspecialchars($course["niveau"]) ?>
+                </p>
+
+                <p>🌐 <strong>Langue :</strong>
+                    <?= htmlspecialchars($course["langue"]) ?>
+                </p>
+
+                <p>💰 <strong>Prix :</strong>
+                    <?= $course["prix"] ?> DH
+                </p>
+
+                <p>⭐ <strong>Note :</strong>
+                    <?= $course["note"] ?>
+                </p>
+
+                <p>👥 <strong>Inscriptions :</strong>
+                    <?= $course["nombre_inscrits"] ?>
+                </p>
+
+                <p>📅 <strong>Publication :</strong>
+                    <?= $course["date_publication"] ?>
+                </p>
+
+            </div>
+
+            <a href="inscription.php"
+               class="block text-center bg-indigo-600 text-white py-3 rounded-lg mt-6 hover:bg-indigo-700 font-semibold">
+                S'inscrire
+            </a>
+
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <?php endforeach; ?>
 
-            <div class="bg-white rounded-xl shadow p-6">
-                <div class="text-4xl mb-4">💻</div>
-                <h3 class="text-xl font-bold text-slate-800">
-                    Développement Web
-                </h3>
-                <p class="text-slate-500 mt-3">
-                    Apprenez HTML, CSS, JavaScript et PHP.
-                </p>
-            </div>
+    </div>
 
-            <div class="bg-white rounded-xl shadow p-6">
-                <div class="text-4xl mb-4">🎨</div>
-                <h3 class="text-xl font-bold text-slate-800">
-                    Design
-                </h3>
-                <p class="text-slate-500 mt-3">
-                    Développez vos compétences en UI Design et Figma.
-                </p>
-            </div>
+</section>
 
-            <div class="bg-white rounded-xl shadow p-6">
-                <div class="text-4xl mb-4">🔐</div>
-                <h3 class="text-xl font-bold text-slate-800">
-                    Cybersécurité
-                </h3>
-                <p class="text-slate-500 mt-3">
-                    Découvrez Linux et les bases de la sécurité.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
 
 
     <!-- About -->
